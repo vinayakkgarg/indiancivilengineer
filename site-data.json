@@ -1,0 +1,106 @@
+{
+  "site": {
+    "url": "https://indiancivilengineer.com/",
+    "title": "Indian Civil Engineer",
+    "lang": "en",
+    "host": "Netlify",
+    "type": "single-page static site",
+    "scraped_at": "2026-07-27"
+  },
+  "nav": [
+    { "label": "Home", "href": "#home" },
+    { "label": "Publications", "href": "#publications" },
+    { "label": "About", "href": "#about" },
+    { "label": "Contact", "href": "#contact" }
+  ],
+  "hero": {
+    "heading": "INDIAN CIVIL ENGINEER",
+    "subtitle": "Excellence in Water Supply & Sewerage Engineering"
+  },
+  "publications": [
+    {
+      "title": "Water Supply Handbook",
+      "authors": ["C.D. Gupta", "V.K. Gupta"],
+      "edition": "2012",
+      "media": "Hard Back",
+      "isbn": "9788183601795",
+      "description": "Comprehensive handbook covering all aspects of water supply systems including quality and quantity of water, ground water sources, pipes and fittings, pumps and pumping stations, pipe line distribution, and maintenance of water supply systems. Essential reference for engineers designing and maintaining water supply infrastructure.",
+      "image": "images/water-supply-handbook.jpg",
+      "image_alt": "Water Supply Handbook Cover",
+      "buy_link": {
+        "label": "Buy Book",
+        "vendor": "Jain Book Agency",
+        "url": "https://www.jainbookagency.com/newdetails.aspx?id=127862"
+      }
+    },
+    {
+      "title": "Sewerage Handbook",
+      "authors": ["C.D. Gupta", "V.K. Gupta"],
+      "edition": "2014",
+      "media": "Hard Back",
+      "isbn": null,
+      "description": "Sewerage Handbook is primarily for design and laying of a sewerage system. It is a ready reckoned for engineers who lay the sewer lines, as a large number of Tables have been given which provide ready information such as the area of cross-section, wetted perimeter, hydraulic depth and discharge carrying capacity according to gradient for different diameter of pipes.",
+      "image": "images/sewerage-handbook.jpg",
+      "image_alt": "Sewerage Handbook Cover",
+      "buy_link": {
+        "label": "Buy Book",
+        "vendor": "Amazon.in",
+        "asin": "B08WLD9RCL",
+        "url": "https://www.amazon.in/Sewerage-Handbook-C-D-Gupta/dp/B08WLD9RCL/ref=sr_1_1?crid=146804690HZVA&dchild=1&keywords=sewerage+handbook&qid=1614107511&sprefix=sewerage+%2Caps%2C308&sr=8-1"
+      }
+    }
+  ],
+  "about": [
+    {
+      "name": "Er. C.D. Gupta",
+      "bio": "Er. C.D. Gupta was an eminent Civil Engineer who worked with C.P.W.D. for around forty years in various capacities. He possessed extensive knowledge across almost all subjects of Civil Engineering. He was a Fellow of The Institution of Valuers, a Member of The Institution of Engineers, and a Member of The Indian Road Congress. He authored the Water Supply Handbook and the Sewerage Handbook.",
+      "organization": "C.P.W.D.",
+      "memberships": [
+        "Fellow, The Institution of Valuers",
+        "Member, The Institution of Engineers",
+        "Member, The Indian Road Congress"
+      ]
+    },
+    {
+      "name": "Er. V.K. Gupta",
+      "bio": "Er. V.K. Gupta currently serves as Advisor to Hon'ble Minister of Water, Govt. of NCT of Delhi. He graduated in Civil Engineering from the University of Roorkee (now IIT Roorkee) and obtained his Master's degree in Environmental Engineering from Delhi College of Engineering (now Delhi Technological University). He also holds an L.L.B. from Delhi University, an M.B.A. in Disaster Management from I.P. University, and a P.G. Diploma in Design and Construction of Concrete Structures from Annamalai University. With 31 years of experience in Water Supply and Sewerage, he is MIE, MIPHE, MIWWA, and C.Eng. He has authored the Water Supply Handbook and the Sewerage Handbook.",
+      "current_role": "Advisor to Hon'ble Minister of Water, Govt. of NCT of Delhi",
+      "education": [
+        "B.E. Civil Engineering — University of Roorkee (now IIT Roorkee)",
+        "M.E. Environmental Engineering — Delhi College of Engineering (now Delhi Technological University)",
+        "L.L.B. — Delhi University",
+        "M.B.A. Disaster Management — I.P. University",
+        "P.G. Diploma in Design and Construction of Concrete Structures — Annamalai University"
+      ],
+      "experience_years": 31,
+      "memberships": ["MIE", "MIPHE", "MIWWA", "C.Eng."]
+    }
+  ],
+  "contact": {
+    "text": "For any queries, write us to:",
+    "email": "cdphandbook@gmail.com"
+  },
+  "footer": {
+    "template": "Copyright © {year} V. K. Gupta",
+    "note": "Year is injected at runtime via JS (new Date().getFullYear())"
+  },
+  "assets": [
+    { "path": "images/water-supply-handbook.jpg", "bytes": 50142, "dimensions": "400x550", "format": "JPEG" },
+    { "path": "images/sewerage-handbook.jpg", "bytes": 41595, "dimensions": "400x550", "format": "JPEG" }
+  ],
+  "technical": {
+    "html_bytes": 19982,
+    "css": "inline <style> block, lines 7-496",
+    "js": "inline <script> block, lines 601-641",
+    "js_features": [
+      "dynamic copyright year",
+      "hamburger menu toggle",
+      "close menu on outside click",
+      "close menu on scroll"
+    ],
+    "external_files": "none (no separate .css/.js)",
+    "absent": ["sitemap.xml", "robots.txt", "favicon.ico", "manifest.json"],
+    "analytics_or_trackers": "none detected",
+    "forms": "none (contact is a mailto: link)"
+  }
+}

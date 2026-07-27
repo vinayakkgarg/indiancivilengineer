@@ -3,641 +3,1078 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Indian Civil Engineer</title>
+    <title>Indian Civil Engineer — Water Supply &amp; Sewerage Handbooks by C.D. Gupta &amp; V.K. Gupta</title>
+    <meta name="description" content="The Water Supply Handbook and the Sewerage Handbook by Er. C.D. Gupta and Er. V.K. Gupta — practical reference works for engineers who design, lay and maintain water supply and sewerage systems.">
+    <meta name="author" content="Er. C.D. Gupta and Er. V.K. Gupta">
+    <link rel="canonical" href="https://indiancivilengineer.com/">
+    <meta name="theme-color" content="#f7f6f3">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://indiancivilengineer.com/">
+    <meta property="og:title" content="Indian Civil Engineer — Water Supply &amp; Sewerage Handbooks">
+    <meta property="og:description" content="Two reference handbooks for water supply and sewerage engineering, by Er. C.D. Gupta and Er. V.K. Gupta.">
+    <meta property="og:image" content="https://indiancivilengineer.com/images/water-supply-handbook.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f6ba8'/%3E%3Cpath d='M16 6c4.5 5.2 7 8.7 7 11.9A7 7 0 0 1 9 17.9C9 14.7 11.5 11.2 16 6z' fill='%23fff'/%3E%3C/svg%3E">
+
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        /* ============================================================
+           Design tokens
+           ============================================================ */
+        :root {
+            color-scheme: light;       /* always light, regardless of OS setting */
+
+            --paper:        #ffffff;
+            --paper-tint:   #f7f6f3;   /* warm off-white for alternating bands */
+            --ink:          #0d1f2d;   /* headings */
+            --body:         #3c4f5e;   /* body copy */
+            --muted:        #6b8092;   /* labels, meta */
+            --rule:         #e2e0da;   /* hairlines */
+            --accent:       #0f6ba8;   /* water blue */
+            --accent-deep:  #0a4f7d;
+            --accent-wash:  rgba(15, 107, 168, 0.07);
+            --brass:        #b0813c;   /* rare warm highlight */
+
+            --shadow-card:  0 1px 2px rgba(13, 31, 45, .05), 0 8px 24px -12px rgba(13, 31, 45, .18);
+            --shadow-book:  0 2px 4px rgba(13, 31, 45, .10), 0 18px 40px -18px rgba(13, 31, 45, .45);
+            --shadow-lift:  0 2px 4px rgba(13, 31, 45, .06), 0 20px 44px -18px rgba(13, 31, 45, .30);
+
+            --serif: 'Iowan Old Style', 'Charter', 'Bitstream Charter', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+            --sans:  -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+            --measure: 66ch;
+            --header-h: 68px;
+            --radius: 10px;
         }
 
-        :root {
-            --primary-dark: #1a2332;
-            --primary-medium: #2d3e50;
-            --accent: #3498db;
-            --text-dark: #2c3e50;
-            --text-light: #5a6c7d;
-            --border-color: #e1e8ed;
-            --bg-light: #f7f9fb;
-            --white: #ffffff;
-            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
-            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
-            --shadow-lg: 0 8px 32px rgba(0,0,0,0.15);
-        }
+        /* ============================================================
+           Base
+           ============================================================ */
+        *, *::before, *::after { box-sizing: border-box; }
+        * { margin: 0; padding: 0; }
 
         html {
             scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.7;
-            color: var(--text-dark);
-            background-color: var(--white);
+            font-family: var(--sans);
+            font-size: 1.0625rem;      /* 17px — comfortable for extended reading */
+            line-height: 1.72;
+            color: var(--body);
+            background: var(--paper);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
         }
 
-        /* Header Navigation */
-        header {
-            background-color: var(--white);
-            color: var(--text-dark);
-            padding: 0;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: var(--shadow-sm);
-            border-bottom: 1px solid var(--border-color);
+        h1, h2, h3 {
+            font-family: var(--serif);
+            color: var(--ink);
+            font-weight: 600;
+            line-height: 1.18;
+            letter-spacing: -0.012em;
         }
 
-        nav {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1rem 2rem;
-            position: relative;
-        }
+        img { max-width: 100%; display: block; }
+        a { color: var(--accent); }
 
-        .logo {
-            font-size: 1.3rem;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            color: var(--primary-dark);
-        }
+        ::selection { background: var(--accent); color: #fff; }
 
-        .nav-links {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--text-dark);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            transition: color 0.3s;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background-color: var(--accent);
-            transition: width 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--accent);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Hamburger Menu */
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-            z-index: 1001;
-            position: absolute;
-            right: 2rem;
-        }
-
-        .hamburger span {
-            width: 25px;
-            height: 3px;
-            background-color: var(--primary-dark);
-            margin: 3px 0;
-            transition: all 0.3s;
+        :where(a, button, summary):focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
             border-radius: 3px;
         }
 
-        .hamburger.active span:nth-child(1) {
-            transform: rotate(45deg) translate(8px, 8px);
+        .wrap {
+            width: 100%;
+            max-width: 1120px;
+            margin-inline: auto;
+            padding-inline: clamp(1.25rem, 5vw, 2.5rem);
         }
 
-        .hamburger.active span:nth-child(2) {
-            opacity: 0;
-        }
+        section[id] { scroll-margin-top: calc(var(--header-h) + 12px); }
 
-        .hamburger.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(7px, -7px);
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-medium) 100%);
-            color: var(--white);
-            padding: 10rem 2rem 6rem;
-            text-align: center;
-            margin-top: 73px;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: 
-                linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.03) 50%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
+        /* Small caps eyebrow label used across sections */
+        .eyebrow {
+            font-family: var(--sans);
+            font-size: 0.75rem;
             font-weight: 700;
-            letter-spacing: -1px;
-            margin-bottom: 1rem;
-            position: relative;
-            z-index: 1;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
         }
-
-        .hero-subtitle {
-            font-size: 1.2rem;
-            opacity: 0.9;
-            font-weight: 300;
-            position: relative;
-            z-index: 1;
-        }
-
-        /* Container */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 5rem 2rem;
-        }
-
-        /* Section Styles */
-        section {
-            margin-bottom: 5rem;
+        .eyebrow::after {
+            content: '';
+            height: 1px;
+            flex: 1;
+            background: var(--rule);
         }
 
         .section-title {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--primary-dark);
-            margin-bottom: 3rem;
-            position: relative;
-            display: inline-block;
+            font-size: clamp(1.85rem, 4vw, 2.6rem);
+            margin-top: 0.85rem;
         }
 
-        .section-title::after {
+        .section-head { margin-bottom: clamp(2.25rem, 5vw, 3.5rem); }
+        .section-head p {
+            margin-top: 0.9rem;
+            max-width: var(--measure);
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
+
+        /* ============================================================
+           Header
+           ============================================================ */
+        header {
+            position: fixed;
+            inset: 0 0 auto 0;
+            z-index: 100;
+            height: var(--header-h);
+            display: flex;
+            align-items: center;
+            background: color-mix(in srgb, var(--paper) 82%, transparent);
+            -webkit-backdrop-filter: saturate(180%) blur(14px);
+            backdrop-filter: saturate(180%) blur(14px);
+            border-bottom: 1px solid transparent;
+            transition: border-color .3s ease, background .3s ease;
+        }
+        header.scrolled {
+            border-bottom-color: var(--rule);
+            background: color-mix(in srgb, var(--paper) 92%, transparent);
+        }
+
+        nav {
+            width: 100%;
+            max-width: 1120px;
+            margin-inline: auto;
+            padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-family: var(--serif);
+            font-size: 1.075rem;
+            font-weight: 600;
+            color: var(--ink);
+            text-decoration: none;
+            letter-spacing: 0.005em;
+            white-space: nowrap;
+        }
+        .logo .mark {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            background: var(--accent);
+            flex: none;
+            display: grid;
+            place-items: center;
+        }
+        .logo .mark svg { width: 15px; height: 15px; fill: #fff; }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            position: relative;
+            font-size: 0.925rem;
+            font-weight: 500;
+            color: var(--body);
+            text-decoration: none;
+            padding-block: 0.35rem;
+            transition: color .2s ease;
+        }
+        .nav-links a::after {
             content: '';
             position: absolute;
-            bottom: -10px;
-            left: 0;
-            width: 60px;
-            height: 4px;
-            background: linear-gradient(90deg, var(--accent), transparent);
+            left: 0; right: 0; bottom: -2px;
+            height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .28s cubic-bezier(.4, 0, .2, 1);
+        }
+        .nav-links a:hover { color: var(--ink); }
+        .nav-links a:hover::after,
+        .nav-links a.active::after { transform: scaleX(1); }
+        .nav-links a.active { color: var(--ink); }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 42px;
+            height: 42px;
+            padding: 0;
+            border: 1px solid var(--rule);
+            border-radius: 8px;
+            background: transparent;
+            cursor: pointer;
+        }
+        .hamburger span {
+            display: block;
+            width: 18px;
+            height: 1.5px;
+            margin-inline: auto;
+            background: var(--ink);
+            border-radius: 2px;
+            transition: transform .3s ease, opacity .2s ease;
+        }
+        .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+        .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+        .hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+        /* ============================================================
+           Hero
+           ============================================================ */
+        .hero {
+            position: relative;
+            overflow: hidden;
+            padding-top: calc(var(--header-h) + clamp(3.5rem, 9vw, 6.5rem));
+            padding-bottom: clamp(3.5rem, 9vw, 6.5rem);
+            background: var(--paper-tint);
+            color: var(--body);
+            border-bottom: 1px solid var(--rule);
+            isolation: isolate;
+        }
+        /* Blueprint grid — a quiet nod to the drawing board */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            z-index: -2;
+            background-image:
+                linear-gradient(rgba(15,107,168,.10) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(15,107,168,.10) 1px, transparent 1px);
+            background-size: 56px 56px;
+            mask-image: radial-gradient(ellipse 90% 75% at 50% 20%, #000 30%, transparent 78%);
+            -webkit-mask-image: radial-gradient(ellipse 90% 75% at 50% 20%, #000 30%, transparent 78%);
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background:
+                radial-gradient(60rem 34rem at 78% 8%, rgba(15,107,168,.10), transparent 62%),
+                radial-gradient(48rem 30rem at 6% 104%, rgba(176,129,60,.09), transparent 58%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: clamp(2.5rem, 6vw, 4.5rem);
+            align-items: center;
+        }
+
+        .hero-eyebrow {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent-deep);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .hero-eyebrow::before {
+            content: '';
+            width: 26px;
+            height: 2px;
+            background: var(--brass);
             border-radius: 2px;
         }
 
-        /* Publications Section */
-        .publications-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
-            gap: 2.5rem;
-            margin-top: 3rem;
+        .hero h1 {
+            margin-top: 1.15rem;
+            font-size: clamp(2.4rem, 6.4vw, 4rem);
+            line-height: 1.06;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+        }
+        .hero h1 span {
+            display: block;
+            color: var(--accent);
         }
 
-        .book-card {
-            background-color: var(--white);
-            padding: 2.5rem;
-            border-radius: 12px;
-            border: 1px solid var(--border-color);
-            transition: all 0.3s ease;
+        .hero-subtitle {
+            margin-top: 1.35rem;
+            max-width: 46ch;
+            font-size: clamp(1.05rem, 2vw, 1.2rem);
+            line-height: 1.6;
+            color: var(--body);
+        }
+
+        .hero-actions {
+            margin-top: 2.25rem;
             display: flex;
-            flex-direction: column;
+            flex-wrap: wrap;
+            gap: 0.85rem;
         }
 
-        .book-card:hover {
-            transform: translateY(-8px);
-            box-shadow: var(--shadow-lg);
-            border-color: var(--accent);
-        }
-
-        .book-image {
-            width: 100%;
-            max-width: 280px;
-            height: auto;
-            margin: 0 auto 2rem;
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.8rem 1.5rem;
             border-radius: 8px;
-            box-shadow: var(--shadow-md);
-            transition: transform 0.3s;
+            font-family: var(--sans);
+            font-size: 0.94rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: transform .18s ease, box-shadow .25s ease, background .2s ease, border-color .2s ease, color .2s ease;
+        }
+        .btn svg { width: 15px; height: 15px; flex: none; }
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 1px 2px rgba(0,0,0,.16), 0 10px 22px -12px rgba(15,107,168,.9);
+        }
+        .btn-primary:hover {
+            background: #1279b8;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 4px rgba(0,0,0,.18), 0 16px 30px -14px rgba(15,107,168,1);
+        }
+        .btn-ghost {
+            background: var(--paper);
+            border-color: var(--rule);
+            color: var(--ink);
+            box-shadow: 0 1px 2px rgba(13,31,45,.04);
+        }
+        .btn-ghost:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lift);
         }
 
-        .book-card:hover .book-image {
-            transform: scale(1.02);
+        /* Hero book stack */
+        .hero-books {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        .hero-book {
+            /* flex: none — otherwise flexbox shrinks the width while the height
+               stays put, squeezing the cover into a bookmark and cropping it. */
+            flex: none;
+            width: 50%;
+            max-width: 272px;
+            height: auto;           /* keep the natural 400x550 ratio, never crop */
+            border-radius: 3px 7px 7px 3px;
+            box-shadow: var(--shadow-book);
+            transition: transform .45s cubic-bezier(.22,.9,.3,1), box-shadow .45s ease;
+        }
+        .hero-book:first-child {
+            transform: rotate(-6deg) translateY(-10px);
+            z-index: 2;
+        }
+        .hero-book:last-child {
+            margin-left: -8%;
+            transform: rotate(5deg) translateY(16px);
+            z-index: 1;
+        }
+        .hero-books:hover .hero-book:first-child { transform: rotate(-8deg) translateY(-20px); }
+        .hero-books:hover .hero-book:last-child  { transform: rotate(7deg) translateY(8px); }
+
+        /* ============================================================
+           Publications
+           ============================================================ */
+        #publications { padding-block: clamp(4rem, 9vw, 7rem); }
+
+        .book {
+            display: grid;
+            grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+            gap: clamp(1.75rem, 4vw, 3.25rem);
+            align-items: start;
+            padding: clamp(1.75rem, 3.5vw, 2.75rem);
+            background: var(--paper);
+            border: 1px solid var(--rule);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-card);
+            transition: box-shadow .35s ease, transform .35s ease, border-color .35s ease;
+        }
+        .book + .book { margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+        .book:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lift);
+            border-color: color-mix(in srgb, var(--accent) 35%, var(--rule));
         }
 
-        .book-card h3 {
-            color: var(--primary-dark);
-            font-size: 1.6rem;
-            margin-bottom: 1.2rem;
-            font-weight: 700;
+        .book-cover-frame { position: relative; }
+        .book-cover {
+            width: 100%;
+            height: auto;           /* natural 400x550 ratio, never crop */
+            border-radius: 3px 7px 7px 3px;
+            box-shadow: var(--shadow-book);
+        }
+        /* Spine shading — makes a flat scan read as a physical book */
+        .book-cover-frame::after {
+            content: '';
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 12px;
+            border-radius: 3px 0 0 3px;
+            background: linear-gradient(90deg, rgba(0,0,0,.30), rgba(0,0,0,.06) 55%, transparent);
+            pointer-events: none;
+        }
+
+        .book h3 {
+            font-size: clamp(1.5rem, 3vw, 1.95rem);
+            margin-bottom: 0.4rem;
+        }
+        .book-byline {
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+        .book-byline strong { color: var(--body); font-weight: 600; }
+
+        .book-description {
+            margin-top: 1.25rem;
+            max-width: var(--measure);
         }
 
         .book-details {
-            margin: 1.5rem 0;
-            color: var(--text-light);
-            font-size: 0.95rem;
-            line-height: 1.8;
-        }
-
-        .book-details p {
-            margin: 0.7rem 0;
-        }
-
-        .book-details strong {
-            color: var(--text-dark);
-            font-weight: 600;
-        }
-
-        .book-link {
-            display: inline-block;
-            margin-top: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 1rem 1.5rem;
+            margin-top: 1.75rem;
             padding-top: 1.5rem;
-            color: var(--white);
-            background-color: var(--accent);
-            text-decoration: none;
-            font-size: 0.95rem;
+            border-top: 1px solid var(--rule);
+        }
+        .detail dt {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .detail dd {
+            margin-top: 0.3rem;
+            font-size: 0.975rem;
             font-weight: 600;
-            padding: 0.8rem 2rem;
-            border-radius: 6px;
-            transition: all 0.3s;
-            text-align: center;
+            color: var(--ink);
+            font-variant-numeric: tabular-nums;
         }
 
-        .book-link:hover {
-            background-color: var(--primary-dark);
+        .book-actions { margin-top: 1.85rem; }
+        .btn-buy {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 1px 2px rgba(13,31,45,.12), 0 10px 22px -14px rgba(15,107,168,.9);
+        }
+        .btn-buy:hover {
+            background: var(--accent-deep);
             transform: translateY(-2px);
-            box-shadow: var(--shadow-md);
+            box-shadow: 0 2px 4px rgba(13,31,45,.14), 0 16px 30px -14px rgba(15,107,168,1);
+        }
+        .vendor-note {
+            display: block;
+            margin-top: 0.7rem;
+            font-size: 0.83rem;
+            color: var(--muted);
         }
 
-        .book-description {
-            margin-top: 1rem;
-            color: var(--text-light);
-            line-height: 1.8;
-            font-size: 0.95rem;
-        }
-
-        /* About Section */
+        /* ============================================================
+           About
+           ============================================================ */
         #about {
-            background-color: var(--bg-light);
-            padding: 5rem 0;
-            margin-left: calc(-50vw + 50%);
-            margin-right: calc(-50vw + 50%);
-            width: 100vw;
-        }
-
-        .about-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 2rem;
+            padding-block: clamp(4rem, 9vw, 7rem);
+            background: var(--paper-tint);
+            border-block: 1px solid var(--rule);
         }
 
         .about-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
-            gap: 3.5rem;
-            margin-top: 3rem;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: clamp(1.5rem, 3.5vw, 2.5rem);
         }
 
         .profile {
-            background-color: var(--white);
-            padding: 2.5rem;
-            border-radius: 12px;
-            box-shadow: var(--shadow-sm);
-            transition: all 0.3s;
+            position: relative;
+            padding: clamp(1.75rem, 3.5vw, 2.5rem);
+            background: var(--paper);
+            border: 1px solid var(--rule);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-card);
+        }
+        .profile::before {
+            content: '';
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 3px;
+            border-radius: var(--radius) 0 0 var(--radius);
+            background: linear-gradient(180deg, var(--accent), transparent 85%);
         }
 
-        .profile:hover {
-            box-shadow: var(--shadow-md);
-            transform: translateY(-4px);
+        .profile-initials {
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--accent-wash);
+            border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+            color: var(--accent);
+            font-family: var(--serif);
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
         }
 
         .profile h3 {
-            color: var(--primary-dark);
-            font-size: 1.6rem;
-            margin-bottom: 1.5rem;
-            font-weight: 700;
-        }
-
-        .profile p {
-            color: var(--text-light);
-            line-height: 1.9;
-            text-align: justify;
-        }
-
-        /* Contact Section */
-        .contact-content {
-            background: linear-gradient(135deg, var(--primary-dark), var(--primary-medium));
-            padding: 3.5rem;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: var(--shadow-md);
-        }
-
-        .contact-content p {
-            color: var(--white);
-            font-size: 1.2rem;
-            margin-bottom: 1.5rem;
-            opacity: 0.95;
-        }
-
-        .contact-email {
-            color: var(--white);
-            text-decoration: none;
+            margin-top: 1.1rem;
             font-size: 1.4rem;
-            font-weight: 700;
-            transition: all 0.3s;
-            display: inline-block;
-            padding: 1rem 2.5rem;
-            background-color: rgba(255,255,255,0.1);
-            border-radius: 8px;
-            border: 2px solid rgba(255,255,255,0.2);
         }
-
-        .contact-email:hover {
-            background-color: var(--white);
-            color: var(--accent);
-            transform: translateY(-2px);
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--primary-dark);
-            color: var(--white);
-            text-align: center;
-            padding: 2.5rem;
-            margin-top: 0;
-        }
-
-        footer p {
+        .profile-role {
+            margin-top: 0.35rem;
             font-size: 0.9rem;
-            opacity: 0.9;
+            font-weight: 600;
+            color: var(--accent);
+        }
+        .profile p {
+            margin-top: 1.1rem;
+            font-size: 1.0125rem;
         }
 
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            nav {
-                padding: 1rem 1.5rem;
-            }
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            padding-top: 1.35rem;
+            border-top: 1px solid var(--rule);
+            list-style: none;
+        }
+        .chips li {
+            padding: 0.32rem 0.7rem;
+            border: 1px solid var(--rule);
+            border-radius: 999px;
+            background: var(--paper-tint);
+            font-size: 0.79rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--muted);
+        }
+
+        /* ============================================================
+           Contact
+           ============================================================ */
+        #contact { padding-block: clamp(4rem, 9vw, 7rem); }
+
+        .contact-card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            padding: clamp(2rem, 5vw, 3.25rem);
+            border: 1px solid var(--rule);
+            border-radius: var(--radius);
+            background:
+                radial-gradient(40rem 20rem at 100% 0%, var(--accent-wash), transparent 70%),
+                var(--paper);
+            box-shadow: var(--shadow-card);
+        }
+        .contact-card h2 { font-size: clamp(1.7rem, 3.6vw, 2.3rem); }
+        .contact-card p {
+            margin-top: 0.65rem;
+            color: var(--muted);
+            max-width: 42ch;
+        }
+        .contact-email {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-family: var(--sans);
+            font-size: clamp(1rem, 2.2vw, 1.15rem);
+            font-weight: 600;
+            color: var(--ink);
+            text-decoration: none;
+            padding: 0.85rem 1.4rem;
+            border: 1px solid var(--rule);
+            border-radius: 8px;
+            background: var(--paper);
+            white-space: nowrap;
+            transition: border-color .25s ease, color .25s ease, transform .18s ease, box-shadow .25s ease;
+        }
+        .contact-email svg { width: 17px; height: 17px; fill: none; stroke: var(--accent); stroke-width: 1.7; }
+        .contact-email:hover {
+            color: var(--accent);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lift);
+        }
+
+        /* ============================================================
+           Footer
+           ============================================================ */
+        footer {
+            padding-block: 2.25rem;
+            border-top: 1px solid var(--rule);
+            background: var(--paper-tint);
+        }
+        .footer-inner {
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        /* ============================================================
+           Back-to-top floater
+           ============================================================ */
+        .to-top {
+            position: fixed;
+            right: clamp(1rem, 3vw, 1.75rem);
+            bottom: calc(clamp(1rem, 3vw, 1.75rem) + env(safe-area-inset-bottom, 0px));
+            z-index: 90;
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            padding: 0;
+            border: 1px solid var(--rule);
+            border-radius: 50%;
+            background: var(--paper);
+            color: var(--accent);
+            cursor: pointer;
+            box-shadow: var(--shadow-card);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: opacity .3s ease, transform .3s ease, visibility .3s,
+                        background .2s ease, color .2s ease, border-color .2s ease;
+        }
+        .to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+        }
+        .to-top:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lift);
+        }
+        .to-top svg {
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* ============================================================
+           Scroll reveal
+           ============================================================ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity .7s cubic-bezier(.22,.9,.3,1), transform .7s cubic-bezier(.22,.9,.3,1);
+        }
+        .reveal.visible { opacity: 1; transform: none; }
+
+        /* ============================================================
+           Responsive
+           ============================================================ */
+        @media (max-width: 900px) {
+            .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .hero-books { order: -1; justify-content: flex-start; }
+            .hero-subtitle { max-width: none; }
+            .book { grid-template-columns: 1fr; }
+            .book-cover-frame { max-width: 210px; }
+        }
+
+        @media (max-width: 720px) {
+            :root { --header-h: 62px; }
+
+            .hamburger { display: flex; }
 
             .nav-links {
                 position: fixed;
-                left: -100%;
-                top: 73px;
+                inset: var(--header-h) 0 auto 0;
                 flex-direction: column;
-                background-color: var(--white);
-                width: 100%;
-                text-align: center;
-                transition: left 0.3s;
-                box-shadow: var(--shadow-md);
+                align-items: stretch;
                 gap: 0;
-                padding: 2rem 0;
-                z-index: 999;
+                padding: 0.5rem clamp(1.25rem, 5vw, 2.5rem) 1.25rem;
+                background: var(--paper);
+                border-bottom: 1px solid var(--rule);
+                box-shadow: var(--shadow-card);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-10px);
+                transition: opacity .25s ease, transform .25s ease, visibility .25s;
             }
-
-            .nav-links.active {
-                left: 0;
+            .nav-links.open {
+                opacity: 1;
+                visibility: visible;
+                transform: none;
             }
-
-            .nav-links li {
-                padding: 1rem 0;
-            }
-
-            .nav-links a::after {
-                display: none;
-            }
-
-            .hamburger {
-                display: flex;
-            }
-
-            .hero {
-                padding: 8rem 1.5rem 4rem;
-                margin-top: 73px;
-            }
-
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-
-            .hero-subtitle {
+            .nav-links li + li { border-top: 1px solid var(--rule); }
+            .nav-links a {
+                display: block;
+                padding: 0.95rem 0;
                 font-size: 1rem;
             }
+            .nav-links a::after { display: none; }
 
-            .section-title {
-                font-size: 1.8rem;
-            }
-
-            .publications-grid,
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .container {
-                padding: 3rem 1.5rem;
-            }
-
-            #about {
-                padding: 3rem 0;
-            }
-
-            .about-content {
-                padding: 0 1.5rem;
-            }
-
-            .book-card,
-            .profile {
-                padding: 2rem;
-            }
-
-            .contact-content {
-                padding: 2.5rem 1.5rem;
-            }
-
-            .contact-email {
-                font-size: 1.1rem;
-                padding: 0.8rem 1.5rem;
-            }
-
-            .hamburger {
-                right: 1.5rem;
-            }
+            .hero-books { justify-content: center; }
+            .contact-card { flex-direction: column; align-items: flex-start; }
+            .contact-email { width: 100%; justify-content: center; }
+            .to-top { width: 42px; height: 42px; }
         }
 
-        @media (max-width: 480px) {
-            .hero h1 {
-                font-size: 1.8rem;
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: .001ms !important;
+                transition-duration: .001ms !important;
             }
+            .reveal { opacity: 1; transform: none; }
+        }
 
-            .section-title {
-                font-size: 1.5rem;
-            }
-
-            .book-image {
-                max-width: 220px;
-            }
+        @media print {
+            header, .hero-books, .hamburger, .btn, .to-top { display: none !important; }
+            .hero { background: none; color: #000; padding-top: 0; }
+            .hero h1, .hero h1 span, .hero-subtitle { color: #000; }
+            .book, .profile, .contact-card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
         }
     </style>
 </head>
 <body>
-    <!-- Header Navigation -->
-    <header>
-        <nav>
-            <div class="logo">Indian Civil Engineer</div>
-            <div class="hamburger" onclick="toggleMenu()">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <ul class="nav-links">
-                <li><a href="#home" onclick="closeMenu()">Home</a></li>
-                <li><a href="#publications" onclick="closeMenu()">Publications</a></li>
-                <li><a href="#about" onclick="closeMenu()">About</a></li>
-                <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+
+    <!-- ============================ Header ============================ -->
+    <header id="site-header">
+        <nav aria-label="Primary">
+            <a href="#home" class="logo">
+                <span class="mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32"><path d="M16 3c5.2 6 8 10 8 13.6A8 8 0 0 1 8 16.6C8 13 10.8 9 16 3z"/></svg>
+                </span>
+                Indian Civil Engineer
+            </a>
+
+            <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span><span></span><span></span>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
     </header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <h1>INDIAN CIVIL ENGINEER</h1>
-        <p class="hero-subtitle">Excellence in Water Supply & Sewerage Engineering</p>
-    </section>
-
-    <!-- Main Content -->
-    <div class="container">
-        <!-- Publications Section -->
-        <section id="publications">
-            <h2 class="section-title">Publications</h2>
-            <div class="publications-grid">
-                <!-- Water Supply Handbook -->
-                <div class="book-card">
-                    <img src="images/water-supply-handbook.jpg" alt="Water Supply Handbook Cover" class="book-image">
-                    <h3>Water Supply Handbook</h3>
-                    <div class="book-description">
-                        Comprehensive handbook covering all aspects of water supply systems including quality and quantity of water, ground water sources, pipes and fittings, pumps and pumping stations, pipe line distribution, and maintenance of water supply systems. Essential reference for engineers designing and maintaining water supply infrastructure.
+    <main>
+        <!-- ============================ Hero ============================ -->
+        <section id="home" class="hero">
+            <div class="wrap hero-grid">
+                <div>
+                    <p class="hero-eyebrow">Water Supply &amp; Sewerage Engineering</p>
+                    <h1>Indian Civil <span>Engineer</span></h1>
+                    <p class="hero-subtitle">
+                        Two working handbooks for the engineers who design, lay and maintain
+                        India's water supply and sewerage systems — by Er. C.D. Gupta and Er. V.K. Gupta.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#publications" class="btn btn-primary">
+                            View the handbooks
+                            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                        </a>
+                        <a href="#about" class="btn btn-ghost">About the authors</a>
                     </div>
-                    <div class="book-details">
-                        <p><strong>Author:</strong> C.D. Gupta & V.K. Gupta</p>
-                        <p><strong>Edition:</strong> 2012</p>
-                        <p><strong>Media:</strong> Hard Back</p>
-                        <p><strong>ISBN:</strong> 9788183601795</p>
-                    </div>
-                    <a href="https://www.jainbookagency.com/newdetails.aspx?id=127862" target="_blank" class="book-link">Buy Book</a>
                 </div>
+
+                <div class="hero-books" aria-hidden="true">
+                    <img src="images/water-supply-handbook.jpg" alt="" class="hero-book" width="356" height="490">
+                    <img src="images/sewerage-handbook.jpg" alt="" class="hero-book" width="400" height="550" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================= Publications ========================= -->
+        <section id="publications">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Publications</p>
+                    <h2 class="section-title">Two handbooks, written for the field</h2>
+                    <p>Reference works built around the tables, figures and rules of thumb an engineer
+                       reaches for on site — not textbooks to be read once and shelved.</p>
+                </div>
+
+                <!-- Water Supply Handbook -->
+                <article class="book reveal">
+                    <div class="book-cover-frame">
+                        <img src="images/water-supply-handbook.jpg" alt="Cover of the Water Supply Handbook"
+                             class="book-cover" width="356" height="490" loading="lazy">
+                    </div>
+
+                    <div>
+                        <h3>Water Supply Handbook</h3>
+                        <p class="book-byline">By <strong>Er. C.D. Gupta</strong> &amp; <strong>Er. V.K. Gupta</strong></p>
+
+                        <p class="book-description">
+                            Comprehensive handbook covering all aspects of water supply systems including quality and
+                            quantity of water, ground water sources, pipes and fittings, pumps and pumping stations,
+                            pipe line distribution, and maintenance of water supply systems. Essential reference for
+                            engineers designing and maintaining water supply infrastructure.
+                        </p>
+
+                        <dl class="book-details">
+                            <div class="detail"><dt>Edition</dt><dd>2012</dd></div>
+                            <div class="detail"><dt>Format</dt><dd>Hard Back</dd></div>
+                            <div class="detail"><dt>ISBN</dt><dd>9788183601795</dd></div>
+                        </dl>
+
+                        <div class="book-actions">
+                            <a href="https://www.jainbookagency.com/newdetails.aspx?id=127862"
+                               target="_blank" rel="noopener" class="btn btn-buy">
+                                Buy this book
+                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg>
+                            </a>
+                            <span class="vendor-note">Available from Jain Book Agency</span>
+                        </div>
+                    </div>
+                </article>
 
                 <!-- Sewerage Handbook -->
-                <div class="book-card">
-                    <img src="images/sewerage-handbook.jpg" alt="Sewerage Handbook Cover" class="book-image">
-                    <h3>Sewerage Handbook</h3>
-                    <div class="book-description">
-                        Sewerage Handbook is primarily for design and laying of a sewerage system. It is a ready reckoned for engineers who lay the sewer lines, as a large number of Tables have been given which provide ready information such as the area of cross-section, wetted perimeter, hydraulic depth and discharge carrying capacity according to gradient for different diameter of pipes.
+                <article class="book reveal">
+                    <div class="book-cover-frame">
+                        <img src="images/sewerage-handbook.jpg" alt="Cover of the Sewerage Handbook"
+                             class="book-cover" width="400" height="550" loading="lazy">
                     </div>
-                    <div class="book-details">
-                        <p><strong>Author:</strong> C.D. Gupta & V.K. Gupta</p>
-                        <p><strong>Edition:</strong> 2014</p>
-                        <p><strong>Media:</strong> Hard Back</p>
+
+                    <div>
+                        <h3>Sewerage Handbook</h3>
+                        <p class="book-byline">By <strong>Er. C.D. Gupta</strong> &amp; <strong>Er. V.K. Gupta</strong></p>
+
+                        <p class="book-description">
+                            Sewerage Handbook is primarily for design and laying of a sewerage system. It is a ready
+                            reckoner for engineers who lay the sewer lines, as a large number of Tables have been given
+                            which provide ready information such as the area of cross-section, wetted perimeter,
+                            hydraulic depth and discharge carrying capacity according to gradient for different
+                            diameter of pipes.
+                        </p>
+
+                        <dl class="book-details">
+                            <div class="detail"><dt>Edition</dt><dd>2014</dd></div>
+                            <div class="detail"><dt>Format</dt><dd>Hard Back</dd></div>
+                        </dl>
+
+                        <div class="book-actions">
+                            <a href="https://www.amazon.in/dp/B08WLD9RCL"
+                               target="_blank" rel="noopener" class="btn btn-buy">
+                                Buy this book
+                                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h7v7M13 3 4 12"/></svg>
+                            </a>
+                            <span class="vendor-note">Available on Amazon.in</span>
+                        </div>
                     </div>
-                    <a href="https://www.amazon.in/Sewerage-Handbook-C-D-Gupta/dp/B08WLD9RCL/ref=sr_1_1?crid=146804690HZVA&dchild=1&keywords=sewerage+handbook&qid=1614107511&sprefix=sewerage+%2Caps%2C308&sr=8-1" target="_blank" class="book-link">Buy Book</a>
-                </div>
+                </article>
             </div>
         </section>
 
-        <!-- About Section -->
+        <!-- ============================ About ============================ -->
         <section id="about">
-            <div class="about-content">
-                <h2 class="section-title">About</h2>
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <p class="eyebrow">About</p>
+                    <h2 class="section-title">The authors</h2>
+                </div>
+
                 <div class="about-grid">
-                <!-- Er. C.D. Gupta -->
-                <div class="profile">
-                    <h3>Er. C.D. Gupta</h3>
-                    <p>
-                        Er. C.D. Gupta was an eminent Civil Engineer who worked with C.P.W.D. for around forty years in various capacities. He possessed extensive knowledge across almost all subjects of Civil Engineering. He was a Fellow of The Institution of Valuers, a Member of The Institution of Engineers, and a Member of The Indian Road Congress. He authored the Water Supply Handbook and the Sewerage Handbook.
-                    </p>
-                </div>
+                    <article class="profile reveal">
+                        <div class="profile-initials" aria-hidden="true">CD</div>
+                        <h3>Er. C.D. Gupta</h3>
+                        <p class="profile-role">Civil Engineer, C.P.W.D.</p>
+                        <p>
+                            Er. C.D. Gupta was an eminent Civil Engineer who worked with C.P.W.D. for around forty
+                            years in various capacities. He possessed extensive knowledge across almost all subjects
+                            of Civil Engineering. He was a Fellow of The Institution of Valuers, a Member of The
+                            Institution of Engineers, and a Member of The Indian Road Congress. He authored the
+                            Water Supply Handbook and the Sewerage Handbook.
+                        </p>
+                        <ul class="chips">
+                            <li>40 years, C.P.W.D.</li>
+                            <li>Fellow, Institution of Valuers</li>
+                            <li>Member, Institution of Engineers</li>
+                            <li>Member, Indian Road Congress</li>
+                        </ul>
+                    </article>
 
-                <!-- Er. V.K. Gupta -->
-                <div class="profile">
-                    <h3>Er. V.K. Gupta</h3>
-                    <p>
-                        Er. V.K. Gupta currently serves as Advisor to Hon'ble Minister of Water, Govt. of NCT of Delhi. He graduated in Civil Engineering from the University of Roorkee (now IIT Roorkee) and obtained his Master's degree in Environmental Engineering from Delhi College of Engineering (now Delhi Technological University). He also holds an L.L.B. from Delhi University, an M.B.A. in Disaster Management from I.P. University, and a P.G. Diploma in Design and Construction of Concrete Structures from Annamalai University. With 31 years of experience in Water Supply and Sewerage, he is MIE, MIPHE, MIWWA, and C.Eng. He has authored the Water Supply Handbook and the Sewerage Handbook.
-                    </p>
+                    <article class="profile reveal">
+                        <div class="profile-initials" aria-hidden="true">VK</div>
+                        <h3>Er. V.K. Gupta</h3>
+                        <p class="profile-role">Advisor to Hon'ble Minister of Water, Govt. of NCT of Delhi</p>
+                        <p>
+                            Er. V.K. Gupta currently serves as Advisor to Hon'ble Minister of Water, Govt. of NCT of
+                            Delhi. He graduated in Civil Engineering from the University of Roorkee (now IIT Roorkee)
+                            and obtained his Master's degree in Environmental Engineering from Delhi College of
+                            Engineering (now Delhi Technological University). He also holds an L.L.B. from Delhi
+                            University, an M.B.A. in Disaster Management from I.P. University, and a P.G. Diploma in
+                            Design and Construction of Concrete Structures from Annamalai University. With 31 years
+                            of experience in Water Supply and Sewerage, he is MIE, MIPHE, MIWWA, and C.Eng.
+                            He has authored the Water Supply Handbook and the Sewerage Handbook.
+                        </p>
+                        <ul class="chips">
+                            <li>31 years in Water Supply &amp; Sewerage</li>
+                            <li>MIE</li>
+                            <li>MIPHE</li>
+                            <li>MIWWA</li>
+                            <li>C.Eng.</li>
+                        </ul>
+                    </article>
                 </div>
-            </div>
             </div>
         </section>
 
-        <!-- Contact Section -->
+        <!-- ============================ Contact ============================ -->
         <section id="contact">
-            <h2 class="section-title">Contact</h2>
-            <div class="contact-content">
-                <p>For any queries, write us to:</p>
-                <a href="mailto:cdphandbook@gmail.com" class="contact-email">cdphandbook@gmail.com</a>
+            <div class="wrap">
+                <div class="contact-card reveal">
+                    <div>
+                        <p class="eyebrow" style="max-width:220px">Contact</p>
+                        <h2 class="section-title">Get in touch</h2>
+                        <p>For queries about the handbooks, bulk orders or availability, write to us — we read every message.</p>
+                    </div>
+                    <a href="mailto:cdphandbook@gmail.com" class="contact-email">
+                        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg>
+                        cdphandbook@gmail.com
+                    </a>
+                </div>
             </div>
         </section>
-    </div>
+    </main>
 
-    <!-- Footer -->
+    <!-- ============================ Footer ============================ -->
     <footer>
-        <p>Copyright © <span id="year"></span> V. K. Gupta</p>
+        <div class="wrap footer-inner">
+            <p>Copyright &copy; <span id="year">2026</span> V. K. Gupta</p>
+        </div>
     </footer>
 
+    <!-- Back to top -->
+    <button class="to-top" id="to-top" type="button" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-7 7 7-7 7 7"/></svg>
+    </button>
+
     <script>
-        // Set current year dynamically
-        document.getElementById('year').textContent = new Date().getFullYear();
+        (function () {
+            'use strict';
 
-        function toggleMenu() {
-            const navLinks = document.querySelector('.nav-links');
-            const hamburger = document.querySelector('.hamburger');
-            navLinks.classList.toggle('active');
-            hamburger.classList.toggle('active');
-        }
+            /* Dynamic copyright year */
+            document.getElementById('year').textContent = new Date().getFullYear();
 
-        function closeMenu() {
-            const navLinks = document.querySelector('.nav-links');
-            const hamburger = document.querySelector('.hamburger');
-            navLinks.classList.remove('active');
-            hamburger.classList.remove('active');
-        }
+            /* ---------- Mobile menu ---------- */
+            var hamburger = document.getElementById('hamburger');
+            var navLinks  = document.getElementById('nav-links');
 
-        // Close menu when clicking outside
-        document.addEventListener('click', function(event) {
-            const nav = document.querySelector('nav');
-            const navLinks = document.querySelector('.nav-links');
-            const hamburger = document.querySelector('.hamburger');
-            
-            if (!nav.contains(event.target) && navLinks.classList.contains('active')) {
-                navLinks.classList.remove('active');
-                hamburger.classList.remove('active');
+            function setMenu(open) {
+                navLinks.classList.toggle('open', open);
+                hamburger.setAttribute('aria-expanded', String(open));
             }
-        });
 
-        // Close menu on scroll
-        let lastScroll = 0;
-        window.addEventListener('scroll', function() {
-            const navLinks = document.querySelector('.nav-links');
-            const hamburger = document.querySelector('.hamburger');
-            if (navLinks.classList.contains('active')) {
-                navLinks.classList.remove('active');
-                hamburger.classList.remove('active');
+            hamburger.addEventListener('click', function (e) {
+                e.stopPropagation();
+                setMenu(hamburger.getAttribute('aria-expanded') !== 'true');
+            });
+
+            navLinks.addEventListener('click', function (e) {
+                if (e.target.closest('a')) setMenu(false);
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('nav')) setMenu(false);
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') setMenu(false);
+            });
+
+            /* ---------- Header shadow + back-to-top visibility ---------- */
+            var header = document.getElementById('site-header');
+            var toTop  = document.getElementById('to-top');
+
+            var onScroll = function () {
+                var y = window.scrollY;
+                header.classList.toggle('scrolled', y > 8);
+                toTop.classList.toggle('visible', y > window.innerHeight * 0.6);
+            };
+            window.addEventListener('scroll', onScroll, { passive: true });
+            onScroll();
+
+            toTop.addEventListener('click', function () {
+                var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+            });
+
+            /* ---------- Scroll reveal ---------- */
+            var revealables = document.querySelectorAll('.reveal');
+
+            if ('IntersectionObserver' in window &&
+                !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                var revealer = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            revealer.unobserve(entry.target);
+                        }
+                    });
+                }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+
+                revealables.forEach(function (el) { revealer.observe(el); });
+            } else {
+                revealables.forEach(function (el) { el.classList.add('visible'); });
             }
-        });
+
+            /* ---------- Active nav link ---------- */
+            var sections = document.querySelectorAll('main section[id]');
+            var linkFor  = {};
+            navLinks.querySelectorAll('a[href^="#"]').forEach(function (a) {
+                linkFor[a.getAttribute('href').slice(1)] = a;
+            });
+
+            if ('IntersectionObserver' in window) {
+                var spy = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        var link = linkFor[entry.target.id];
+                        if (!link) return;
+                        if (entry.isIntersecting) {
+                            Object.keys(linkFor).forEach(function (k) {
+                                linkFor[k].classList.remove('active');
+                            });
+                            link.classList.add('active');
+                        }
+                    });
+                }, { rootMargin: '-45% 0px -50% 0px' });
+
+                sections.forEach(function (s) { spy.observe(s); });
+            }
+        })();
     </script>
 </body>
 </html>
